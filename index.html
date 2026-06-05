@@ -1,0 +1,243 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animations & UI Feedback</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @keyframes fade-in-up {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes soft-pulse {
+        0%, 100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.02);
+        }
+      }
+
+      .animate-fade-in-up {
+        animation: fade-in-up 0.6s ease-out both;
+      }
+
+      .animate-soft-pulse {
+        animation: soft-pulse 2s ease-in-out infinite;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-950 text-slate-100">
+    <div class="min-h-screen px-6 py-10">
+      <div class="mx-auto max-w-6xl space-y-10">
+        <!-- Section 1: Page header -->
+        <header class="rounded-[32px] border border-slate-700 bg-slate-900/90 p-10 shadow-2xl shadow-slate-950/50">
+          <div class="space-y-6">
+            <p class="text-sm uppercase tracking-[0.35em] text-slate-500">Animations & UI Feedback</p>
+            <div class="space-y-3">
+              <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-white">Tailwind Animation Showcase</h1>
+              <p class="max-w-3xl text-slate-300 text-lg leading-8">A beginner-friendly page that demonstrates Tailwind animation utilities and custom keyframe motion. Each section shows one animation style, plus hover and staggered feedback patterns.</p>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-3">
+              <div class="rounded-3xl bg-slate-800/80 p-5 border border-slate-700">
+                <p class="text-slate-400 text-sm uppercase tracking-[0.2em] mb-2">Animations</p>
+                <p class="text-white font-semibold">pulse, spin, bounce, ping, custom</p>
+              </div>
+              <div class="rounded-3xl bg-slate-800/80 p-5 border border-slate-700">
+                <p class="text-slate-400 text-sm uppercase tracking-[0.2em] mb-2">Interactions</p>
+                <p class="text-white font-semibold">hover scale, transitions</p>
+              </div>
+              <div class="rounded-3xl bg-slate-800/80 p-5 border border-slate-700">
+                <p class="text-slate-400 text-sm uppercase tracking-[0.2em] mb-2">Stagger</p>
+                <p class="text-white font-semibold">delay utilities</p>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Section 2: Pulse status indicator -->
+        <section class="rounded-[32px] border border-slate-700 bg-slate-900/80 p-8 shadow-xl">
+          <div class="flex flex-col gap-6">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex h-4 w-4 rounded-full bg-emerald-400 animate-pulse"></span>
+              <div>
+                <h2 class="text-2xl font-semibold text-white">Pulse feedback</h2>
+                <p class="text-slate-400">Use <span class="font-medium">animate-pulse</span> for live status indicators like online dots and activity badges.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="rounded-3xl bg-slate-800 p-5 border border-slate-700">
+                <p class="text-slate-500 text-sm uppercase tracking-[0.2em] mb-3">Live status</p>
+                <div class="flex items-center gap-3">
+                  <span class="h-3 w-3 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="text-white">Online</span>
+                </div>
+              </div>
+              <div class="rounded-3xl bg-slate-800 p-5 border border-slate-700">
+                <p class="text-slate-500 text-sm uppercase tracking-[0.2em] mb-3">Loading hint</p>
+                <div class="flex items-center gap-3">
+                  <span class="h-3 w-3 rounded-full bg-slate-400 animate-pulse"></span>
+                  <span class="text-white">Fetching data</span>
+                </div>
+              </div>
+              <div class="rounded-3xl bg-slate-800 p-5 border border-slate-700">
+                <p class="text-slate-500 text-sm uppercase tracking-[0.2em] mb-3">Attention</p>
+                <div class="flex items-center gap-3">
+                  <span class="h-3 w-3 rounded-full bg-cyan-400 animate-pulse"></span>
+                  <span class="text-white">Waiting</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Spin loader examples -->
+        <section class="rounded-[32px] border border-slate-700 bg-slate-900/80 p-8 shadow-xl">
+          <div class="space-y-6">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-600">
+                <div class="h-5 w-5 rounded-full border-2 border-slate-500 border-t-cyan-400 animate-spin"></div>
+              </div>
+              <div>
+                <h2 class="text-2xl font-semibold text-white">Spin loaders</h2>
+                <p class="text-slate-400">Use <span class="font-medium">animate-spin</span> for loading rings, refresh actions, and content spinners.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="rounded-3xl bg-slate-800 p-5 border border-slate-700 flex items-center gap-4">
+                <div class="h-8 w-8 rounded-full border-4 border-slate-700 border-t-cyan-500 animate-spin"></div>
+                <div>
+                  <p class="text-slate-400 text-sm uppercase tracking-[0.2em] mb-2">Small spinner</p>
+                  <p class="text-white">Loading icon</p>
+                </div>
+              </div>
+              <div class="rounded-3xl bg-slate-800 p-5 border border-slate-700 flex items-center gap-4">
+                <div class="h-10 w-10 rounded-full border-4 border-slate-700 border-t-emerald-400 animate-spin"></div>
+                <div>
+                  <p class="text-slate-400 text-sm uppercase tracking-[0.2em] mb-2">Medium spinner</p>
+                  <p class="text-white">Processing</p>
+                </div>
+              </div>
+              <div class="rounded-3xl bg-slate-800 p-5 border border-slate-700 flex items-center gap-4">
+                <div class="h-12 w-12 rounded-full border-4 border-slate-700 border-t-rose-400 animate-spin"></div>
+                <div>
+                  <p class="text-slate-400 text-sm uppercase tracking-[0.2em] mb-2">Large spinner</p>
+                  <p class="text-white">Syncing</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Bounce motion and hover practice -->
+        <section class="rounded-[32px] border border-slate-700 bg-slate-900/80 p-8 shadow-xl">
+          <div class="space-y-6">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-cyan-400 text-slate-950 animate-bounce">B</span>
+              <div>
+                <h2 class="text-2xl font-semibold text-white">Bounce motion</h2>
+                <p class="text-slate-400">Use <span class="font-medium">animate-bounce</span> for attention-grabbing buttons and playful UI hints.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <button class="rounded-3xl bg-cyan-500 px-6 py-4 text-sm font-semibold text-slate-950 shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-2xl animate-bounce">Bounce button</button>
+              <div class="rounded-3xl bg-slate-800 p-5 border border-slate-700 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
+                <p class="text-slate-400 text-sm uppercase tracking-[0.2em] mb-3">Hover card</p>
+                <h3 class="text-white font-semibold">Hover to scale</h3>
+                <p class="text-slate-500 mt-2 text-sm">I used <span class="font-medium">hover:scale-105</span> and <span class="font-medium">transition-all</span> to make this feel interactive.</p>
+              </div>
+              <div class="rounded-3xl bg-slate-800 p-5 border border-slate-700 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                <p class="text-slate-400 text-sm uppercase tracking-[0.2em] mb-3">Hover lift</p>
+                <h3 class="text-white font-semibold">Card elevation</h3>
+                <p class="text-slate-500 mt-2 text-sm">Simple motion builds a stronger UI feel with only a few utilities.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 5: Ping alert and microinteraction -->
+        <section class="rounded-[32px] border border-slate-700 bg-slate-900/80 p-8 shadow-xl">
+          <div class="space-y-6">
+            <div class="flex items-center gap-3">
+              <div class="relative flex h-10 w-10 items-center justify-center rounded-full bg-cyan-500/20">
+                <span class="absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75 animate-ping"></span>
+                <span class="relative inline-flex h-4 w-4 rounded-full bg-cyan-500"></span>
+              </div>
+              <div>
+                <h2 class="text-2xl font-semibold text-white">Ping alerts</h2>
+                <p class="text-slate-400">Use <span class="font-medium">animate-ping</span> for attention states like new messages or notifications.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="rounded-3xl bg-slate-800 p-5 border border-slate-700 flex items-center gap-4">
+                <div class="relative inline-flex h-7 w-7">
+                  <span class="absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75 animate-ping"></span>
+                  <span class="relative inline-flex h-4 w-4 rounded-full bg-rose-500"></span>
+                </div>
+                <div>
+                  <p class="text-slate-400 text-sm uppercase tracking-[0.2em] mb-1">Alert</p>
+                  <p class="text-white">New item</p>
+                </div>
+              </div>
+              <div class="rounded-3xl bg-slate-800 p-5 border border-slate-700 flex items-center gap-4">
+                <div class="relative inline-flex h-7 w-7">
+                  <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75 animate-ping"></span>
+                  <span class="relative inline-flex h-4 w-4 rounded-full bg-emerald-500"></span>
+                </div>
+                <div>
+                  <p class="text-slate-400 text-sm uppercase tracking-[0.2em] mb-1">Success</p>
+                  <p class="text-white">Saved</p>
+                </div>
+              </div>
+              <div class="rounded-3xl bg-slate-800 p-5 border border-slate-700 flex items-center gap-4">
+                <div class="relative inline-flex h-7 w-7">
+                  <span class="absolute inline-flex h-full w-full rounded-full bg-cyan-500 opacity-75 animate-ping"></span>
+                  <span class="relative inline-flex h-4 w-4 rounded-full bg-cyan-500"></span>
+                </div>
+                <div>
+                  <p class="text-slate-400 text-sm uppercase tracking-[0.2em] mb-1">Message</p>
+                  <p class="text-white">New chat</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 6: Custom fade-in-up and staggered reveal -->
+        <section class="rounded-[32px] border border-slate-700 bg-slate-900/80 p-8 shadow-xl">
+          <div class="space-y-6">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex h-4 w-4 rounded-full bg-violet-400"></span>
+              <div>
+                <h2 class="text-2xl font-semibold text-white">Custom animation + stagger</h2>
+                <p class="text-slate-400">A custom keyframe animation can be combined with delay utilities like <span class="font-medium">delay-100</span> and <span class="font-medium">delay-200</span> for cascading motion.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="rounded-3xl bg-slate-800 p-6 border border-slate-700 shadow-lg animate-[fade-in-up_0.6s_ease-out_both] delay-100 hover:scale-105 transition-all duration-300">
+                <p class="text-slate-400 text-sm uppercase tracking-[0.2em] mb-3">Step 1</p>
+                <h3 class="text-white font-semibold">Reveal first</h3>
+              </div>
+              <div class="rounded-3xl bg-slate-800 p-6 border border-slate-700 shadow-lg animate-[fade-in-up_0.6s_ease-out_both] delay-200 hover:scale-105 transition-all duration-300">
+                <p class="text-slate-400 text-sm uppercase tracking-[0.2em] mb-3">Step 2</p>
+                <h3 class="text-white font-semibold">Reveal second</h3>
+              </div>
+              <div class="rounded-3xl bg-slate-800 p-6 border border-slate-700 shadow-lg animate-[fade-in-up_0.6s_ease-out_both] delay-300 hover:scale-105 transition-all duration-300">
+                <p class="text-slate-400 text-sm uppercase tracking-[0.2em] mb-3">Step 3</p>
+                <h3 class="text-white font-semibold">Reveal third</h3>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
